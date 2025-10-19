@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa de Negocios COOPACAI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+</head>
+<body>
+  <header>
+     <div class="title">
+      <img src="coopacai.png" alt="logo" class="logo-small">
+      <h1>MAPA DE NEGOCIOS - COOPACAI</h1>
+    </div>
+    
+    <div class="search-bar">
+      <div class="autocomplete-wrapper">
+        <input type="text" id="searchInput" placeholder="Buscar negocio..." autocomplete="off" />
+        <div id="suggestions" class="suggestions" aria-hidden="true"></div>
+      </div>
+
+      <div class="search-actions">
+        <button id="searchBtn">Buscar</button>
+        <button id="resetBtn" title="Mostrar todos">Todas</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="map"></div>
+
+    <!-- Barra lateral -->
+    <aside id="sidebar" class="closed" aria-hidden="true">
+      <button id="closeSidebar" title="Cerrar">✕</button>
+      <div id="bizDetails">
+        <img id="bizImage" src="" alt="Imagen del negocio" style="display:none;" />
+        <h2 id="bizName"></h2>
+        <p><strong>Categoría:</strong> <span id="bizCategory"></span></p>
+        <p><strong>Dirección:</strong> <span id="bizAddress"></span></p>
+
+        <p>
+          <strong>Contacto:</strong>
+          <span id="bizContact"></span>
+          <span id="contactActions"></span>
+        </p>
+
+        <p><strong>Descripción:</strong> <span id="bizDescription"></span></p>
+
+        <div class="sidebar-actions">
+          <button id="routeBtn">Cómo llegar (en app)</button>
+          <a id="gmapsLink" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <small>© 2025 COOPACAI — Datos desde Google Sheets</small>
+  </footer>
+
+  <!-- JS Dependencias -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
